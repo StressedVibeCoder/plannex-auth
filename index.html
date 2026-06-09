@@ -1,15 +1,17 @@
 <!DOCTYPE html>
 <html>
-<head><title>Plannex</title></head>
+<head>
+  <title>Plannex</title>
+  <meta charset="utf-8">
+</head>
 <body>
 <script>
-  // Apanha token_hash e type do URL e abre a app
   const params = new URLSearchParams(window.location.search);
   const tokenHash = params.get('token_hash');
   const type = params.get('type');
 
   if (tokenHash && type) {
-    window.location.href = 
+    window.location.href =
       'io.plannex://confirm-email?token_hash=' + tokenHash + '&type=' + type;
   }
 </script>
