@@ -3,32 +3,18 @@
 <head>
   <title>Plannex</title>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <style>
-    body { font-family: sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; margin: 0; background: #0f0f0f; color: white; }
-    a.btn { background: #6c63ff; color: white; padding: 16px 32px; border-radius: 12px; text-decoration: none; font-size: 18px; margin-top: 24px; }
-  </style>
 </head>
 <body>
 <script>
   const params = new URLSearchParams(window.location.search);
   const tokenHash = params.get('token_hash');
-  const type = params.get('type') || 'signup';
-  const deepLink = 'io.plannex://confirm-email?token_hash=' + tokenHash + '&type=' + type;
+  const type = params.get('type');
 
-  window.onload = function() {
-    if (tokenHash) {
-      // tenta abrir automaticamente
-      window.location.href = deepLink;
-      // mostra botão como fallback
-      document.getElementById('btn').href = deepLink;
-      document.getElementById('btn').style.display = 'inline-block';
-    }
-  };
+  if (tokenHash && type) {
+    window.location.href =
+      'io.plannex://confirm-email?token_hash=' + tokenHash + '&type=' + type;
+  }
 </script>
-
-<h2>Email confirmado!</h2>
-<p>Clica no botão para abrir a app.</p>
-<a id="btn" class="btn" style="display:none" href="#">Abrir Plannex</a>
+<p>Já pode voltar para a aplicação</p>
 </body>
 </html>
